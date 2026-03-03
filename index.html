@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal de Consulta CNPJ - ReceitaWS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>DATA-SCAN CNPJ</h1>
+        <input type="text" id="cnpj" placeholder="Digite o CNPJ (apenas números)" maxlength="14">
+        <button onclick="buscarCNPJ()">EXECUTAR CONSULTA</button>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function buscarCNPJ() {
+            const cnpj = document.getElementById('cnpj').value.replace(/\D/g, ''); // Remove pontos/traços
+            const resultadoDiv = document.getElementById('resultado');
+
+            if (cnpj.length !== 14) {
+                resultadoDiv.innerHTML = '<p style="color: #ff4e4e;">ERRO: CNPJ deve ter 14 dígitos.</p>';
+                return;
+            }
+
+            resultadoDiv.innerHTML = '<p class="loading">ESTABELECENDO CONEXÃO...</p>';
+
+            // Utilizando JSONP para evitar erro de CORS no navegador (comum na ReceitaWS)
+            const script = document.createElement('script');
+            script.src = `https://receitaws.com.br/v1/cnpj/${cnpj}?callback=callbackReceita`;
+            document.body.appendChild(script);
+        }
+
+        // Função que recebe os dados da API ReceitaWS
+        function callbackReceita(data) {
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (data.status === "ERROR") {
+                resultadoDiv.innerHTML = `<p style="color: #ff4e4e;">STATUS: ${data.message}</p>`;
+            } else {
+                resultadoDiv.innerHTML = `
+                    <p><strong>NOME:</strong> ${data.nome}</p>
+                    <p><strong>FANTASIA:</strong> ${data.fantasia || 'N/A'}</p>
+                    <p><strong>SITUAÇÃO:</strong> ${data.situacao}</p>
+                    <p><strong>ATIVIDADE:</strong> ${data.atividade_principal[0].text}</p>
+                    <p><strong>CAPITAL:</strong> R$ ${parseFloat(data.capital_social).toLocaleString('pt-BR')}</p>
+                `;
+            }
+            
+            // Remove o script temporário
+            const scripts = document.querySelectorAll('script[src*="callbackReceita"]');
+            scripts.forEach(s => s.remove());
+        }
+    </script>
+</body>
+</html>

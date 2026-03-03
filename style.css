@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;700&display=swap');
+
+:root {
+    --primary: #00f2ff;
+    --secondary: #bc13fe;
+    --bg-dark: #050505;
+    --card-bg: rgba(15, 15, 20, 0.9);
+    --border-color: rgba(0, 242, 255, 0.2);
+    --text-color: #e0e0e0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    background-image: 
+        linear-gradient(var(--border-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0,0,0,1);
+}
+
+/* Detalhe estético: Barra neon no topo */
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 8px 8px 0 0;
+}
+
+h1 {
+    font-size: 1.2rem;
+    font-family: 'Fira Code', monospace;
+    margin-bottom: 2rem;
+    letter-spacing: 3px;
+    text-align: center;
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    background: #000;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--primary);
+    font-family: 'Fira Code', monospace;
+    margin-bottom: 1rem;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    font-family: 'Fira Code', monospace;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--primary);
+    color: #000;
+    box-shadow: 0 0 20px var(--primary);
+}
+
+#resultado {
+    margin-top: 2rem;
+    font-family: 'Fira Code', monospace;
+}
+
+#resultado p {
+    font-size: 0.8rem;
+    padding: 12px;
+    border-left: 2px solid var(--secondary);
+    background: rgba(255,255,255,0.05);
+    margin-bottom: 5px;
+}
+
+/* Animação de Loading que os devs amam */
+.loading {
+    text-align: center;
+    color: var(--secondary) !important;
+    border: none !important;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* Adicione isso ao final do seu style.css atual */
+.loading {
+    color: var(--primary);
+    text-align: center;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
